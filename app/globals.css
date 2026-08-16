@@ -265,11 +265,11 @@ button {
 }
 
 .hero {
-  min-height: calc(100svh - 74px);
+  min-height: calc(100svh - 68px);
   display: grid;
   align-items: flex-end;
-  padding-top: 28px;
-  padding-bottom: 28px;
+  padding-top: 24px;
+  padding-bottom: clamp(24px, 5vw, 56px);
   overflow: hidden;
 }
 
@@ -278,11 +278,21 @@ button {
   inset: 0;
   background-color: #0d0504;
   background-size: cover;
-  background-position: center right;
+  background-position: center 52%;
   background-repeat: no-repeat;
-  filter: saturate(1.1);
-  transform: scale(1.03);
+  filter: saturate(1.08) contrast(1.02);
+  transform: scale(1.01);
   animation: heroZoom 18s ease-in-out infinite alternate;
+}
+
+.hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 30%, rgba(8, 4, 3, 0.2), transparent 38%),
+    radial-gradient(circle at 82% 22%, rgba(255, 214, 169, 0.08), transparent 18%);
+  pointer-events: none;
 }
 
 .hero-art::after {
@@ -290,35 +300,38 @@ button {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(8, 4, 3, 0.95) 0%, rgba(8, 4, 3, 0.88) 42%, rgba(8, 4, 3, 0.55) 60%, rgba(8, 4, 3, 0.2) 100%),
-    linear-gradient(180deg, rgba(8, 4, 3, 0.1), rgba(8, 4, 3, 0.82));
-  opacity: 0.9;
+    linear-gradient(90deg, rgba(8, 4, 3, 0.88) 0%, rgba(8, 4, 3, 0.86) 34%, rgba(8, 4, 3, 0.68) 50%, rgba(8, 4, 3, 0.3) 68%, rgba(8, 4, 3, 0.1) 100%),
+    linear-gradient(180deg, rgba(8, 4, 3, 0.08), rgba(8, 4, 3, 0.74));
+  opacity: 1;
 }
 
 .hero-grid {
   position: relative;
   z-index: 1;
-  max-width: 620px;
+  max-width: 540px;
+  margin-bottom: clamp(10px, 2vw, 26px);
 }
 
 [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(18px) scale(0.985);
+  filter: blur(8px);
   transition:
-    opacity 700ms ease,
-    transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    filter 700ms ease;
+    opacity 900ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 900ms ease;
   transition-delay: var(--delay, 0ms);
   will-change: transform, opacity;
 }
 
 [data-reveal].is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+  filter: blur(0);
 }
 
 .hero [data-reveal] {
-  transition-duration: 900ms;
+  transition-duration: 1100ms;
 }
 
 .eyebrow {
@@ -342,8 +355,8 @@ button {
 
 .hero h1 {
   font-size: clamp(3.2rem, 16vw, 6.5rem);
-  line-height: 0.86;
-  letter-spacing: 0.03em;
+  line-height: 0.84;
+  letter-spacing: 0.01em;
 }
 
 .lead {
@@ -351,7 +364,7 @@ button {
   font-size: clamp(1rem, 4.6vw, 1.2rem);
   line-height: 1.7;
   color: rgba(247, 231, 223, 0.88);
-  margin: 18px 0 0;
+  margin: 22px 0 0;
 }
 
 .hero-actions {
@@ -365,8 +378,8 @@ button {
   display: flex;
   gap: 24px;
   align-items: center;
-  margin-top: 28px;
-  color: rgba(255, 231, 210, 0.42);
+  margin-top: 30px;
+  color: rgba(255, 231, 210, 0.48);
 }
 
 .pager span {
@@ -465,7 +478,7 @@ button {
 
 .photo-frame:hover .photo-fill,
 .gallery-card:hover,
-.dish-photo {
+.dish-card:hover .dish-photo {
   transform: scale(1.02);
 }
 
@@ -846,6 +859,12 @@ button {
   font-size: 1rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.drawer-nav a:hover {
+  color: #f0c98d;
+  transform: translateX(4px);
 }
 
 .drawer-button {
@@ -909,6 +928,7 @@ button {
 
   .hero-grid {
     margin-left: 0;
+    padding-bottom: clamp(24px, 5vh, 56px);
   }
 
   .split {
@@ -980,5 +1000,35 @@ button {
   .dish-photo,
   .booking-copy {
     transition: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .section {
+    view-timeline-name: --section;
+    view-timeline-axis: block;
+  }
+
+  [data-reveal] {
+    animation: sectionRise 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-timeline: --section;
+    animation-range: entry 0% cover 30%;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes sectionRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
   }
 }
