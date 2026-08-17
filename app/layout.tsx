@@ -3,8 +3,9 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Monte Cristo Restaurant",
-  description: "Monte Cristo - restaurant-palazzo, crafted mobile first in Next.js.",
+  title: "Monte Cristo Restaurant Palazzo",
+  description:
+    "Русская, грузинская и кавказская кухня в ресторане Monte Cristo в Offenbach am Main.",
 };
 
 export default function RootLayout({
