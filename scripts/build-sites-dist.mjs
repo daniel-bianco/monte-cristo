@@ -6,6 +6,8 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dist = join(root, "dist");
 const serverDir = join(dist, "server");
 const assetsDir = join(dist, "assets");
+const assetBase =
+  "https://raw.githubusercontent.com/daniel-bianco/monte-cristo/main/public/assets";
 
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(serverDir, { recursive: true });
@@ -27,7 +29,10 @@ mkdirSync(assetsDir, { recursive: true });
   cpSync(join(root, "public", "assets", asset), join(assetsDir, asset));
 });
 
-const css = readFileSync(join(root, "app", "globals.css"), "utf8");
+const css = readFileSync(join(root, "app", "globals.css"), "utf8").replaceAll(
+  "url('/assets/",
+  `url('${assetBase}/`,
+);
 
 const html = String.raw`<!doctype html>
 <html lang="ru">
@@ -46,7 +51,7 @@ const html = String.raw`<!doctype html>
         <a href="#menu">Кухня</a>
       </nav>
       <a class="site-logo" href="#hero" aria-label="Monte Cristo">
-        <img src="/assets/monte-cristo-logo.jpg" alt="Monte Cristo" />
+        <img src="${assetBase}/monte-cristo-logo.jpg" alt="Monte Cristo" />
       </a>
       <nav class="nav-group nav-right" aria-label="Навигация справа">
         <a href="#gallery">Галерея</a>
@@ -55,7 +60,7 @@ const html = String.raw`<!doctype html>
       </nav>
     </header>
 
-    <section class="hero section" id="hero" style="--hero-image:url('/assets/hero-restaurant-interior.jpg')">
+    <section class="hero section" id="hero" style="--hero-image:url('${assetBase}/hero-restaurant-interior.jpg')">
       <div class="section-inner hero-center">
         <div class="eyebrow is-visible" data-reveal>Restaurant Palazzo</div>
         <h1 class="is-visible" data-reveal>Ресторан для теплого вечера</h1>
@@ -87,7 +92,7 @@ const html = String.raw`<!doctype html>
           <a class="button button-outline" href="#contacts">Узнать больше</a>
         </div>
         <figure class="about-media is-visible" aria-hidden="true" data-reveal>
-          <div class="about-photo" style="background-image:url('/assets/about-photo.jpg')"></div>
+          <div class="about-photo" style="background-image:url('${assetBase}/about-photo.jpg')"></div>
           <figcaption class="about-caption">Неспешный ужин, мягкий свет и атмосфера, в которую хочется возвращаться.</figcaption>
         </figure>
       </div>
@@ -134,10 +139,10 @@ const html = String.raw`<!doctype html>
           <p class="section-intro">Небольшой маршрут по залам, свету и деталям, которые собирают настроение вечера.</p>
         </div>
         <div class="gallery-grid" aria-label="Галерея интерьеров">
-          <article class="gallery-card gallery-card-1 is-visible" data-reveal style="background-image:url('/assets/gallery-a.jpg')"><span>Теплый зал</span></article>
-          <article class="gallery-card gallery-card-2 is-visible" data-reveal style="background-image:url('/assets/gallery-b.jpg')"><span>Бархатный зал</span></article>
-          <article class="gallery-card gallery-card-3 is-visible" data-reveal style="background-image:url('/assets/gallery-c.jpg')"><span>Каминная зона</span></article>
-          <article class="gallery-card gallery-card-4 is-visible" data-reveal style="background-image:url('/assets/gallery-d.jpg')"><span>Барная стойка</span></article>
+          <article class="gallery-card gallery-card-1 is-visible" data-reveal style="background-image:url('${assetBase}/gallery-a.jpg')"><span>Теплый зал</span></article>
+          <article class="gallery-card gallery-card-2 is-visible" data-reveal style="background-image:url('${assetBase}/gallery-b.jpg')"><span>Бархатный зал</span></article>
+          <article class="gallery-card gallery-card-3 is-visible" data-reveal style="background-image:url('${assetBase}/gallery-c.jpg')"><span>Каминная зона</span></article>
+          <article class="gallery-card gallery-card-4 is-visible" data-reveal style="background-image:url('${assetBase}/gallery-d.jpg')"><span>Барная стойка</span></article>
         </div>
       </div>
     </section>
@@ -151,15 +156,15 @@ const html = String.raw`<!doctype html>
         </div>
         <div class="dish-grid">
           <article class="dish-card is-visible" data-reveal>
-            <div class="dish-photo" aria-hidden="true" style="background-image:url('/assets/dish-khachapuri.jpg')"></div>
+            <div class="dish-photo" aria-hidden="true" style="background-image:url('${assetBase}/dish-khachapuri.jpg')"></div>
             <div class="dish-copy"><span>Бестселлер</span><h3>Хачапури по-аджарски</h3><p>Горячая лодочка с сыром, сливочным маслом и желтком в центре.</p></div>
           </article>
           <article class="dish-card is-visible" data-reveal>
-            <div class="dish-photo" aria-hidden="true" style="background-image:url('/assets/dish-khinkali.jpg')"></div>
+            <div class="dish-photo" aria-hidden="true" style="background-image:url('${assetBase}/dish-khinkali.jpg')"></div>
             <div class="dish-copy"><span>Бестселлер</span><h3>Хинкали</h3><p>Сочные грузинские хинкали с плотным бульоном и ароматной начинкой.</p></div>
           </article>
           <article class="dish-card is-visible" data-reveal>
-            <div class="dish-photo" aria-hidden="true" style="background-image:url('/assets/dish-shashlik.jpg')"></div>
+            <div class="dish-photo" aria-hidden="true" style="background-image:url('${assetBase}/dish-shashlik.jpg')"></div>
             <div class="dish-copy"><span>Бестселлер</span><h3>Шашлык</h3><p>Румяное мясо с огня, подача с овощами, зеленью и соусами.</p></div>
           </article>
         </div>
@@ -174,7 +179,7 @@ const html = String.raw`<!doctype html>
           <p>Для выходных, праздников и больших компаний лучше оставить заявку заранее: так мы подготовим удобный стол и спокойный вечер.</p>
           <a class="button button-primary" href="tel:+496980906876">Позвонить</a>
         </div>
-        <div class="booking-photo is-visible" aria-label="Сервированный стол с бокалами" role="img" data-reveal style="background-image:url('/assets/booking-table.jpg')"></div>
+        <div class="booking-photo is-visible" aria-label="Сервированный стол с бокалами" role="img" data-reveal style="background-image:url('${assetBase}/booking-table.jpg')"></div>
       </div>
     </section>
 
@@ -207,7 +212,7 @@ const html = String.raw`<!doctype html>
 
     <footer class="footer">
       <div class="section-inner footer-grid is-visible" data-reveal>
-        <a class="footer-logo" href="#hero" aria-label="Monte Cristo"><img src="/assets/monte-cristo-logo.jpg" alt="Monte Cristo" /></a>
+        <a class="footer-logo" href="#hero" aria-label="Monte Cristo"><img src="${assetBase}/monte-cristo-logo.jpg" alt="Monte Cristo" /></a>
         <nav class="footer-links" aria-label="Навигация в футере">
           <a href="#about">О нас</a>
           <a href="#menu">Кухня</a>
