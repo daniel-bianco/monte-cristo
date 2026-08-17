@@ -3,6 +3,21 @@
 import type { CSSProperties } from "react";
 import { useEffect, useState } from "react";
 
+const heroHighlights = [
+  {
+    title: "Камерный свет",
+    text: "Спокойный визуальный ритм, в котором хочется задержаться.",
+  },
+  {
+    title: "Кухня с характером",
+    text: "Кавказские, грузинские и русские блюда собраны в одном меню.",
+  },
+  {
+    title: "Вечерний сервис",
+    text: "Подача, атмосфера и внимание к деталям без лишнего шума.",
+  },
+];
+
 const cuisines = [
   {
     title: "Кавказская кухня",
@@ -44,6 +59,12 @@ const dishes = [
     text: "Отборное мясо, приготовленное на углях с душевными специями.",
     src: "/assets/dish-3.jpg",
   },
+];
+
+const contactPoints = [
+  "Bieberer Straße 61, 63065 Offenbach am Main",
+  "+49 (0)69 80 90 68 76",
+  "info@restaurant-montecristo.de",
 ];
 
 export default function Home() {
@@ -99,10 +120,11 @@ export default function Home() {
           <a href="#menu">Меню</a>
           <a href="#gallery">Галерея</a>
           <a href="#contacts">Контакты</a>
-          <a className="desktop-booking" href="#booking">
-            Бронь
-          </a>
         </nav>
+
+        <a className="button button-primary topbar-cta" href="#booking">
+          Забронировать столик
+        </a>
 
         <button
           className="burger"
@@ -123,45 +145,73 @@ export default function Home() {
           aria-hidden="true"
           style={
             {
-              backgroundImage:
-                "linear-gradient(90deg, rgba(10, 4, 4, 0.94) 0%, rgba(10, 4, 4, 0.9) 42%, rgba(10, 4, 4, 0.72) 58%, rgba(10, 4, 4, 0.2) 100%), url('/assets/hero-right.jpg')",
+              backgroundImage: "url('/assets/hero-right.jpg')",
             } as CSSProperties
           }
         />
-        <div className="section-inner hero-grid">
-          <div className="eyebrow" data-reveal>
-            Ресторан с историей
-          </div>
-          <h1 data-reveal>
-            Monte
-            <br />
-            Cristo
-          </h1>
-          <p className="lead" data-reveal>
-            Больше, чем ресторан. Уютная атмосфера, блюда кавказской, грузинской
-            и русской кухни и теплый прием для каждого гостя.
-          </p>
 
-          <div className="hero-actions" data-reveal>
-            <a className="button button-primary" href="#booking">
-              Забронировать столик
-            </a>
-            <a className="button button-link" href="#menu">
-              Посмотреть меню
-            </a>
+        <div className="section-inner hero-layout">
+          <div className="hero-copy">
+            <div className="eyebrow" data-reveal>
+              Ресторан с историей
+            </div>
+            <h1 data-reveal>
+              Monte
+              <br />
+              Cristo
+            </h1>
+            <p className="lead" data-reveal>
+              Больше, чем ресторан. Уютная атмосфера, блюда кавказской,
+              грузинской и русской кухни и теплый прием для каждого гостя.
+            </p>
+
+            <div className="hero-actions" data-reveal>
+              <a className="button button-primary" href="#booking">
+                Забронировать столик
+              </a>
+              <a className="button button-link" href="#menu">
+                Посмотреть меню
+              </a>
+            </div>
+
+            <div className="hero-highlights" data-reveal>
+              {heroHighlights.map((item, index) => (
+                <article
+                  className="hero-highlight"
+                  key={item.title}
+                  style={{ "--delay": `${index * 100}ms` } as CSSProperties}
+                >
+                  <span className="hero-highlight-mark" aria-hidden="true" />
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
           </div>
 
-          <div className="pager" aria-label="Слайды" data-reveal>
-            <span className="is-active">01</span>
-            <span>02</span>
-            <span>03</span>
+          <div className="hero-visual" data-reveal>
+            <div
+              className="hero-visual-main"
+              aria-hidden="true"
+              style={{ backgroundImage: "url('/assets/hero-room.jpg')" }}
+            />
+            <div
+              className="hero-visual-accent"
+              aria-hidden="true"
+              style={{ backgroundImage: "url('/assets/hero-clean.jpg')" }}
+            />
+            <div className="hero-note">
+              <span className="eyebrow">Камерная атмосфера</span>
+              <strong>Тихий свет, плотный вкус и вечер без спешки.</strong>
+              <p>Monte Cristo — место, где ужин становится событием.</p>
+            </div>
           </div>
         </div>
       </section>
 
       <section className="section section-light" id="about">
-        <div className="section-inner split">
-          <div className="stack" data-reveal>
+        <div className="section-inner split split-reversed">
+          <div className="stack stack-soft" data-reveal>
             <div className="eyebrow eyebrow-dark">О нас</div>
             <h2>Традиции гостеприимства и вкус настоящей кухни</h2>
             <p>
@@ -172,16 +222,27 @@ export default function Home() {
               Мы бережно сохраняем традиции и создаём атмосферу, в которую
               хочется возвращаться.
             </p>
+
+            <div className="about-pills">
+              <span>Семейные ужины</span>
+              <span>Деловые встречи</span>
+              <span>Праздничные вечера</span>
+            </div>
+
             <a className="button button-outline" href="#contacts">
               Узнать больше
             </a>
           </div>
 
-          <figure className="photo-frame about-frame" aria-hidden="true" data-reveal>
+          <figure className="about-media" aria-hidden="true" data-reveal>
             <div
-              className="photo-fill photo-fill-wide"
+              className="about-photo"
               style={{ backgroundImage: "url('/assets/about-photo.jpg')" }}
             />
+            <figcaption className="about-caption">
+              Домашний комфорт, внимательный сервис и атмосфера, в которую
+              приятно возвращаться.
+            </figcaption>
           </figure>
         </div>
       </section>
@@ -191,6 +252,10 @@ export default function Home() {
           <div className="section-head" data-reveal>
             <div className="eyebrow">Наша кухня</div>
             <h2>Три направления, один характер</h2>
+            <p className="section-intro">
+              Теплая подача, насыщенные вкусы и блюда, которые звучат уверенно
+              без лишнего декора.
+            </p>
           </div>
 
           <div className="cuisine-grid">
@@ -208,8 +273,8 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="center-row">
-            <a className="button button-primary button-wide" href="#gallery">
+          <div className="center-row" data-reveal>
+            <a className="button button-primary button-wide" href="#specials">
               Смотреть меню
             </a>
           </div>
@@ -221,26 +286,25 @@ export default function Home() {
           <div className="section-head" data-reveal>
             <div className="eyebrow eyebrow-dark">Атмосфера</div>
             <h2>Уют в каждой детали</h2>
+            <p className="section-intro">
+              Не просто галерея, а маленький маршрут по залам ресторана.
+            </p>
           </div>
 
-          <div className="gallery-row" aria-label="Галерея интерьеров">
+          <div className="gallery-grid" aria-label="Галерея интерьеров">
             {gallery.map((item, index) => (
               <article
                 className={`gallery-card gallery-card-${index + 1}`}
                 key={item.label}
                 data-reveal
-                style={{ "--delay": `${index * 110}ms`, backgroundImage: `url('${item.src}')` } as CSSProperties}
+                style={{
+                  "--delay": `${index * 110}ms`,
+                  backgroundImage: `url('${item.src}')`,
+                } as CSSProperties}
               >
                 <span>{item.label}</span>
               </article>
             ))}
-          </div>
-
-          <div className="dots" aria-hidden="true">
-            <span className="active" />
-            <span />
-            <span />
-            <span />
           </div>
         </div>
       </section>
@@ -250,6 +314,9 @@ export default function Home() {
           <div className="section-head" data-reveal>
             <div className="eyebrow eyebrow-dark">Фирменные блюда</div>
             <h2>Попробуйте лучшее</h2>
+            <p className="section-intro">
+              Подача без лишнего шума, зато с понятным акцентом на еду.
+            </p>
           </div>
 
           <div className="dish-grid">
@@ -300,25 +367,25 @@ export default function Home() {
 
       <section className="section section-light" id="contacts">
         <div className="section-inner contacts-grid">
-          <div data-reveal>
+          <div className="contacts-copy" data-reveal>
             <div className="eyebrow eyebrow-dark">Контакты</div>
             <h2>Мы ждём вас</h2>
             <ul className="contact-list">
-              <li>📍 Bieberer Straße 61, 63065 Offenbach am Main</li>
-              <li>📞 +49 (0)69 80 90 68 76</li>
-              <li>✉️ info@restaurant-montecristo.de</li>
+              {contactPoints.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
             </ul>
-          </div>
 
-          <div data-reveal>
-            <div className="eyebrow eyebrow-dark">Часы работы</div>
-            <div className="hours-grid">
-              <span>Чт – Пт</span>
-              <span>18:00 – 23:00</span>
-              <span>Сб</span>
-              <span>18:00 – 01:00</span>
-              <span>Вс</span>
-              <span>18:00 – 22:30</span>
+            <div className="hours-block">
+              <div className="eyebrow eyebrow-dark">Часы работы</div>
+              <div className="hours-grid">
+                <span>Чт – Пт</span>
+                <span>18:00 – 23:00</span>
+                <span>Сб</span>
+                <span>18:00 – 01:00</span>
+                <span>Вс</span>
+                <span>18:00 – 22:30</span>
+              </div>
             </div>
           </div>
 
